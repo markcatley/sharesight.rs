@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use clap::Parser;
+use jiff::civil::Date;
 use sharesight_examples::init_logger;
 use sharesight_reqwest::Client;
 use sharesight_types::{
@@ -51,8 +51,8 @@ async fn main() -> anyhow::Result<()> {
         instrument_id: i64,
         symbol: String,
         market: Market,
-        paid_on: NaiveDate,
-        ex_date: Option<NaiveDate>,
+        paid_on: Date,
+        ex_date: Option<Date>,
         amount: Number,
         gross_amount: Number,
         resident_withholding_tax: Option<Number>,

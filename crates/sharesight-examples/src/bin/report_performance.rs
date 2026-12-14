@@ -1,7 +1,7 @@
 use std::num::NonZeroU32;
 
-use chrono::{prelude::*, Duration};
 use clap::Parser;
+use jiff::{civil::Date, ToSpan, ZonedDateTime};
 use sharesight_examples::init_logger;
 use sharesight_reqwest::Client;
 use sharesight_types::{
@@ -31,7 +31,7 @@ struct Args {
     user_credentials_file: std::path::PathBuf,
     // Inception date to use, defaults to the earliest portfolio inception date.
     #[clap(long)]
-    inception_date: Option<NaiveDate>,
+    inception_date: Option<Date>,
 }
 
 #[tokio::main]
@@ -72,7 +72,10 @@ async fn main() -> anyhow::Result<()> {
         group.and_then(|g| g.id.name())
     };
 
-    let today = Utc::now().date_naive();
+    let today = ZonedDateTime::now()
+        .in_tz("UTC")
+        .expect("All DateTimes convert to UTC")
+        .date();
     let inception_on = args.inception_date.unwrap_or_else(|| {
         portfolios
             .iter()
@@ -80,7 +83,7 @@ async fn main() -> anyhow::Result<()> {
             .min()
             .unwrap()
     });
-    let mut end_of_current_period = today.start_of_next_quarter() - Duration::days(1);
+    let mut end_of_current_period = today.start_of_next_quarter() - 1.day();
     let mut start_of_current_periods = look_back_periods_in_years
         .iter()
         .copied()
@@ -239,25 +242,15 @@ trait DateExt {
     fn add_years(&self, years: i32) -> Self;
 }
 
-impl DateExt for NaiveDate {
+impl DateExt for Date {
     fn start_of_quarter(&self) -> Self {
-        NaiveDate::from_ymd_opt(self.year(), self.month() - ((self.month() - 1) % 3), 1).unwrap()
+        let start_of_the_month = self.first_of_month();
+
+        start_of_the_month - ((self.month() - 1) % 3).months()
     }
 
     fn start_of_next_quarter(&self) -> Self {
-        let start_of_quarter = self.start_of_quarter();
-        let (year, month, day) = (
-            start_of_quarter.year(),
-            start_of_quarter.month() + 3,
-            start_of_quarter.day(),
-        );
-        let (year, month) = if month > 12 {
-            (year + 1, month - 12)
-        } else {
-            (year, month)
-        };
-
-        NaiveDate::from_ymd_opt(year, month, day).unwrap()
+        self.start_of_quarter() + 3.months()
     }
 
     fn start_of_last_quarter(&self) -> Self {
@@ -265,13 +258,11 @@ impl DateExt for NaiveDate {
     }
 
     fn end_of_last_quarter(&self) -> Self {
-        self.start_of_quarter() - Duration::days(1)
+        self.start_of_quarter() - 1.day()
     }
 
     fn add_years(&self, years: i32) -> Self {
-        let (year, month, day) = (self.year() + years, self.month(), self.day());
-
-        NaiveDate::from_ymd_opt(year, month, day).unwrap()
+        *self + years.years()
     }
 }
 

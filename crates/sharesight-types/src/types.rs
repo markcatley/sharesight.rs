@@ -75,7 +75,7 @@ pub struct CashAccountCreateCashAccountSuccess {
     pub portfolio_id: i64,
     /// The cash accounts balance on date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub date: NaiveDate,
+    pub date: Date,
     /// The cash account balance on a given date (rounded to 2 decimal places).
     #[serde_as(as = "DeserializeNumber")]
     pub balance: Number,
@@ -166,7 +166,7 @@ pub struct CashAccountShowParameters {
     /// Cash Account balance on date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub date: Option<NaiveDate>,
+    pub date: Option<Date>,
 }
 
 #[serde_as]
@@ -188,7 +188,7 @@ pub struct CashAccountShowSuccess {
     pub portfolio_id: i64,
     /// The cash accounts balance on date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub date: NaiveDate,
+    pub date: Date,
     /// The cash account balance on a given date (rounded to 2 decimal places).
     #[serde_as(as = "DeserializeNumber")]
     pub balance: Number,
@@ -261,7 +261,7 @@ pub struct CashAccountTransactionCreateParameters {
     pub type_name: CashAccountTransactionType,
     /// The new transaction date and time (format `YYYY-MM-DDThh:mm:ss`, see <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>).
     #[serde_as(deserialize_as = "DeserializeDateTime")]
-    pub date_time: NaiveDateTime,
+    pub date_time: DateTime,
     /// The new transaction foreign-identifier.
     #[serde(default)]
     pub foreign_identifier: Option<String>,
@@ -285,7 +285,7 @@ pub struct CashAccountTransactionCreateCashAccountTransactionSuccess {
     pub description: String,
     /// The transaction date time (format `YYYY-MM-DDThh:mm:ss`, see <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>).
     #[serde_as(deserialize_as = "DeserializeDateTime")]
-    pub date_time: NaiveDateTime,
+    pub date_time: DateTime,
     /// The transaction amount (rounded to 2 decimal places).
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -402,7 +402,7 @@ pub struct CashAccountTransactionUpdateParameters {
     pub type_name: CashAccountTransactionType,
     /// The transaction date and time (format `YYYY-MM-DDThh:mm:ss`, see <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>).
     #[serde_as(deserialize_as = "DeserializeDateTime")]
-    pub date_time: NaiveDateTime,
+    pub date_time: DateTime,
     /// The transaction foreign-identifier.
     #[serde(default)]
     pub foreign_identifier: Option<String>,
@@ -426,7 +426,7 @@ pub struct CashAccountTransactionUpdateCashAccountTransactionSuccess {
     pub description: String,
     /// The transaction date time (format `YYYY-MM-DDThh:mm:ss`, see <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>).
     #[serde_as(deserialize_as = "DeserializeDateTime")]
-    pub date_time: NaiveDateTime,
+    pub date_time: DateTime,
     /// The transaction amount (rounded to 2 decimal places).
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -504,11 +504,11 @@ pub struct CashAccountTransactionsListParameters {
     /// The transaction from date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub from: Option<NaiveDate>,
+    pub from: Option<Date>,
     /// The transaction to date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub to: Option<NaiveDate>,
+    pub to: Option<Date>,
     /// The transaction description
     #[serde(default)]
     pub description: Option<String>,
@@ -534,7 +534,7 @@ pub struct CashAccountTransactionsListCashAccountTransactionsSuccess {
     pub id: i64,
     /// The transaction date and time.
     #[serde_as(deserialize_as = "DeserializeDateTime")]
-    pub date_time: NaiveDateTime,
+    pub date_time: DateTime,
     /// The transaction amount (rounded to 2 decimal places).
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -646,7 +646,7 @@ pub struct CashAccountUpdateSuccess {
     pub portfolio_id: i64,
     /// The cash accounts balance on date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub date: NaiveDate,
+    pub date: Date,
     /// The cash account balance on a given date (rounded to 2 decimal places).
     #[serde_as(as = "DeserializeNumber")]
     pub balance: Number,
@@ -689,7 +689,7 @@ pub struct CashAccountsListParameters {
     /// Cash Account balance on date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub date: Option<NaiveDate>,
+    pub date: Option<Date>,
 }
 
 #[serde_as]
@@ -720,7 +720,7 @@ pub struct CashAccountsListCashAccountsSuccess {
     pub portfolio_currency: Currency,
     /// The cash accounts balance on date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub date: NaiveDate,
+    pub date: Date,
     /// The cash account balance on a given date (rounded to 2 decimal places).
     #[serde_as(as = "DeserializeNumber")]
     pub balance: Number,
@@ -876,7 +876,7 @@ pub struct HoldingMergesCreateParameters {
     pub holding_id: i64,
     /// The holding-merge date
     #[serde_as(as = "DeserializeDate")]
-    pub merge_date: NaiveDate,
+    pub merge_date: Date,
     /// The quantity
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -1032,7 +1032,7 @@ pub struct HoldingMergesUpdateParameters {
     /// The holding-merge date
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub merge_date: Option<NaiveDate>,
+    pub merge_date: Option<Date>,
     /// The quantity
     #[serde_as(as = "Option<DeserializeNumber>")]
     #[serde(default)]
@@ -1207,7 +1207,7 @@ pub struct HoldingTradesTradesSuccess {
     pub unique_identifier: Option<String>,
     /// The trade date (format YYYY-MM-DD).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// Number of shares sold/bought.
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -1233,7 +1233,7 @@ pub struct HoldingTradesTradesSuccess {
     /// For a CAPITAL_RETURN or other trade with a linked payout, this is the paid on date
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub paid_on: Option<NaiveDate>,
+    pub paid_on: Option<Date>,
     /// The company event linked to the transaction.
     #[serde_as(as = "Option<PickFirst<(_, DisplayFromStr)>>")]
     #[serde(default)]
@@ -1355,7 +1355,7 @@ pub struct HoldingTradesRejectedTradesSuccess {
     pub unique_identifier: Option<String>,
     /// The trade date (format YYYY-MM-DD).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// Number of shares sold/bought.
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -1381,7 +1381,7 @@ pub struct HoldingTradesRejectedTradesSuccess {
     /// For a CAPITAL_RETURN or other trade with a linked payout, this is the paid on date
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub paid_on: Option<NaiveDate>,
+    pub paid_on: Option<Date>,
     /// The company event linked to the transaction.
     #[serde_as(as = "Option<PickFirst<(_, DisplayFromStr)>>")]
     #[serde(default)]
@@ -1603,7 +1603,7 @@ pub struct ListUserInstrumentsInstrumentsSuccess {
     pub current_price: Option<Number>,
     /// The date and time the current price was loaded (format YYYY-MM-DDThh:mm:ss, see <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>).
     #[serde(default)]
-    pub current_price_updated_at: Option<DateTime<FixedOffset>>,
+    pub current_price_updated_at: Option<ZonedDateTime>,
     /// The instrument sector.
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -2106,10 +2106,10 @@ pub struct CurrenciesCurrenciesSuccess {
     pub description: String,
     /// The date the currency came into use
     #[serde_as(as = "DeserializeDate")]
-    pub in_use_from: NaiveDate,
+    pub in_use_from: Date,
     /// The date the currency came into use
     #[serde_as(as = "DeserializeDate")]
-    pub in_use_until: NaiveDate,
+    pub in_use_until: Date,
     /// The source data feeds with symbol when not ISO and date ranges if applicable
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -2152,11 +2152,11 @@ pub struct ListHoldingPayoutsParameters {
     /// Show trades from this date on (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     /// Show trades until this date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
     /// Which payout date to use when filtering. Allowed values: `"paid_on"`, `"ex_date"`.
     #[serde(default)]
     pub use_date: Option<String>,
@@ -2186,11 +2186,11 @@ pub struct ListHoldingPayoutsPayoutsSuccess {
     pub market: Market,
     /// The payout date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The payout ex date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub ex_date: Option<NaiveDate>,
+    pub ex_date: Option<Date>,
     /// The payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -2367,11 +2367,11 @@ pub struct ListPortfolioPayoutsParameters {
     /// Show payouts from this date on (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     /// Show payouts until this date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
     /// Which payout date to use when filtering. Allowed values: `"paid_on"`, `"ex_date"`.
     #[serde(default)]
     pub use_date: Option<String>,
@@ -2410,11 +2410,11 @@ pub struct ListPortfolioPayoutsPayoutsSuccess {
     pub market: Market,
     /// The payout date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The payout ex date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub ex_date: Option<NaiveDate>,
+    pub ex_date: Option<Date>,
     /// The payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -2576,7 +2576,7 @@ pub struct PayoutConfirmPayoutParameters {
     /// Date used to identify the payout based on a payment date of an interest payment (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub paid_on: Option<NaiveDate>,
+    pub paid_on: Option<Date>,
     /// The new state of the payout: `"confirmed"`.
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -2642,11 +2642,11 @@ pub struct PayoutConfirmPayoutSuccess {
     pub market: Market,
     /// The payout date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The payout ex date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub ex_date: Option<NaiveDate>,
+    pub ex_date: Option<Date>,
     /// The payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -2728,7 +2728,7 @@ pub struct PayoutCreatePayoutParameters {
     pub market: Option<Market>,
     /// The date of the payout (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// Payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -2737,7 +2737,7 @@ pub struct PayoutCreatePayoutParameters {
     /// The ex date for the payout (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub goes_ex_on: Option<NaiveDate>,
+    pub goes_ex_on: Option<Date>,
     /// Resident withholding tax for the payout.
     #[serde_as(as = "Option<DeserializeNumber>")]
     #[serde(default)]
@@ -2887,11 +2887,11 @@ pub struct PayoutCreatePayoutSuccess {
     pub market: Market,
     /// The payout date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The payout ex date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub ex_date: Option<NaiveDate>,
+    pub ex_date: Option<Date>,
     /// The payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -3122,11 +3122,11 @@ pub struct PayoutRejectPayoutSuccess {
     pub market: Market,
     /// The payout date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The payout ex date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub ex_date: Option<NaiveDate>,
+    pub ex_date: Option<Date>,
     /// The payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -3224,11 +3224,11 @@ pub struct PayoutShowSuccess {
     pub market: Market,
     /// The payout date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The payout ex date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub ex_date: Option<NaiveDate>,
+    pub ex_date: Option<Date>,
     /// The payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -3406,11 +3406,11 @@ pub struct PayoutUpdateParameters {
 pub struct PayoutUpdatePayoutParameters {
     /// The date of the payout (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The ex date for the payout (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub goes_ex_on: Option<NaiveDate>,
+    pub goes_ex_on: Option<Date>,
     /// Resident withholding tax for the payout.
     #[serde_as(as = "Option<DeserializeNumber>")]
     #[serde(default)]
@@ -3447,7 +3447,7 @@ pub struct PayoutUpdatePayoutParameters {
     /// Date of the source payment (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub source_payment_date: Option<NaiveDate>,
+    pub source_payment_date: Option<Date>,
     /// If `true`, sync this payout to xero
     #[serde(default)]
     pub send_to_xero: Option<bool>,
@@ -3549,11 +3549,11 @@ pub struct PayoutUpdateSuccess {
     pub market: Market,
     /// The payout date (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The payout ex date (format `YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub ex_date: Option<NaiveDate>,
+    pub ex_date: Option<Date>,
     /// The payout amount.
     #[serde_as(as = "DeserializeNumber")]
     pub amount: Number,
@@ -3979,7 +3979,7 @@ pub struct PortfolioListPortfoliosSuccess {
     pub currency_code: Currency,
     /// The date your portfolio was started on or the oldest portfolio if a consolidated view
     #[serde_as(as = "DeserializeDate")]
-    pub inception_date: NaiveDate,
+    pub inception_date: Date,
     /// The current user's access level to this portfolio, one of: OWNER, STAFF, ADMIN, EDIT, READ
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -4407,11 +4407,11 @@ pub struct CapitalGainsParameters {
     /// inception date] Show report from this date on (`YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     /// Show report until this date (`YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
 }
 
 #[serde_as]
@@ -4464,10 +4464,10 @@ pub struct CapitalGainsSuccess {
     pub loss_parcels: Vec<CapitalGainsLossParcelsSuccess>,
     /// The start date gains are calculated from (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub start_date: NaiveDate,
+    pub start_date: Date,
     /// The end date gains are calculated to (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub end_date: NaiveDate,
+    pub end_date: Date,
     /// The portfolio id, as requested
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub portfolio_id: i64,
@@ -4491,7 +4491,7 @@ pub struct CapitalGainsDiscountedCapitalGainDistributionsSuccess {
     pub gain: Number,
     /// The date the gain is calculated for (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub gain_date: NaiveDate,
+    pub gain_date: Date,
 }
 
 #[serde_as]
@@ -4512,7 +4512,7 @@ pub struct CapitalGainsNonDiscountedCapitalGainDistributionsSuccess {
     pub gain: Number,
     /// The date the gain is calculated for (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub gain_date: NaiveDate,
+    pub gain_date: Date,
 }
 
 #[serde_as]
@@ -4534,7 +4534,7 @@ pub struct CapitalGainsShortTermParcelsSuccess {
     pub allocation_method: String,
     /// The purchase date for this parcel (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub purchase_date: NaiveDate,
+    pub purchase_date: Date,
     /// The quantity of stock held
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -4549,7 +4549,7 @@ pub struct CapitalGainsShortTermParcelsSuccess {
     pub gain: Number,
     /// The date the gain is calculated for (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub gain_date: NaiveDate,
+    pub gain_date: Date,
 }
 
 #[serde_as]
@@ -4571,7 +4571,7 @@ pub struct CapitalGainsLongTermParcelsSuccess {
     pub allocation_method: String,
     /// The purchase date for this parcel (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub purchase_date: NaiveDate,
+    pub purchase_date: Date,
     /// The quantity of stock held
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -4586,7 +4586,7 @@ pub struct CapitalGainsLongTermParcelsSuccess {
     pub gain: Number,
     /// The date the gain is calculated for (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub gain_date: NaiveDate,
+    pub gain_date: Date,
 }
 
 #[serde_as]
@@ -4608,7 +4608,7 @@ pub struct CapitalGainsLossParcelsSuccess {
     pub allocation_method: String,
     /// The purchase date for this parcel (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub purchase_date: NaiveDate,
+    pub purchase_date: Date,
     /// The quantity of stock held
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -4623,7 +4623,7 @@ pub struct CapitalGainsLossParcelsSuccess {
     pub gain: Number,
     /// The date the gain is calculated for (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub gain_date: NaiveDate,
+    pub gain_date: Date,
 }
 
 /// Retrieves the Diversity Report for the underlying portfolio
@@ -4665,7 +4665,7 @@ pub struct DiversityParameters {
     /// Show report from this date on (`YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub date: Option<NaiveDate>,
+    pub date: Option<Date>,
     /// One of: market(s), industry_classification(s), sector_classification(s), investment_type(s), countries/country, portfolio, ungrouped or custom_group.
     #[serde(default)]
     pub grouping: Option<String>,
@@ -4688,7 +4688,7 @@ pub struct DiversitySuccess {
     pub value: Number,
     /// The date this report was generated for (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub date: NaiveDate,
+    pub date: Date,
 }
 
 #[serde_as]
@@ -4777,11 +4777,11 @@ pub struct PerformanceParameters {
     /// inception date] Show report from this date on (YYYY-MM-DD).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     /// Show report until this date (YYYY-MM-DD).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
     /// The Portfolio id
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub portfolio_id: i64,
@@ -4847,10 +4847,10 @@ pub struct PerformanceSuccess {
     pub total_gain_percent: Number,
     /// Start date (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub start_date: NaiveDate,
+    pub start_date: Date,
     /// End date (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub end_date: NaiveDate,
+    pub end_date: Date,
     /// Include sales
     pub include_sales: bool,
     /// List of holdings.
@@ -5019,7 +5019,7 @@ pub struct UnrealisedCgtParameters {
     pub portfolio_id: i64,
     /// The reference date to price the holdings on (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub balance_date: NaiveDate,
+    pub balance_date: Date,
 }
 
 #[serde_as]
@@ -5054,7 +5054,7 @@ pub struct UnrealisedCgtSuccess {
     pub losses: Vec<UnrealisedCgtLossesSuccess>,
     /// The balance date capital gains are calculated for, as requested (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub balance_date: NaiveDate,
+    pub balance_date: Date,
     /// The portfolio id, as requested
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub portfolio_id: i64,
@@ -5079,7 +5079,7 @@ pub struct UnrealisedCgtShortTermParcelsSuccess {
     pub allocation_method: String,
     /// The purchase date for this parcel (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub purchase_date: NaiveDate,
+    pub purchase_date: Date,
     /// The quantity of stock held
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -5113,7 +5113,7 @@ pub struct UnrealisedCgtLongTermParcelsSuccess {
     pub allocation_method: String,
     /// The purchase date for this parcel (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub purchase_date: NaiveDate,
+    pub purchase_date: Date,
     /// The quantity of stock held
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -5147,7 +5147,7 @@ pub struct UnrealisedCgtLossesSuccess {
     pub allocation_method: String,
     /// The purchase date for this parcel (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub purchase_date: NaiveDate,
+    pub purchase_date: Date,
     /// The quantity of stock held
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -5195,7 +5195,7 @@ pub struct ValuationParameters {
     /// Show report as of this date (`YYYY-MM-DD`).
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub balance_date: Option<NaiveDate>,
+    pub balance_date: Option<Date>,
     /// The Portfolio id
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub portfolio_id: i64,
@@ -5223,7 +5223,7 @@ pub struct ValuationSuccess {
     pub id: String,
     /// Report is as of this date.
     #[serde_as(as = "DeserializeDate")]
-    pub balance_date: NaiveDate,
+    pub balance_date: Date,
     /// The portfolio id
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub portfolio_id: i64,
@@ -5371,7 +5371,7 @@ pub struct TradeConfirmParameters {
     pub company_event_id: i64,
     /// Date used to identify the sell trade based on a maturity date of an interest instrument (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// The new state of the trade: `"confirmed"`.
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -5472,7 +5472,7 @@ pub struct TradeRejectParameters {
     pub company_event_id: i64,
     /// Date used to identify the sell trade based on a maturity date of an interest instrument (format `YYYY-MM-DD`).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// The new state of the trade: `"rejected"`.
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -5582,11 +5582,11 @@ pub struct TradesParameters {
     /// Show trades from this date on. Defaults to portfolio inception date. Default value: inception_date
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     /// Show trades until this date (format `YYYY-MM-DD`). Default value: `Today`
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
     /// Search for trade with the given unique identifier.
     #[serde(default)]
     pub unique_identifier: Option<String>,
@@ -5612,7 +5612,7 @@ pub struct TradesTradesSuccess {
     pub unique_identifier: Option<String>,
     /// The trade date (format YYYY-MM-DD).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// Number of shares sold/bought.
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -5638,7 +5638,7 @@ pub struct TradesTradesSuccess {
     /// For a CAPITAL_RETURN or other trade with a linked payout, this is the paid on date
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub paid_on: Option<NaiveDate>,
+    pub paid_on: Option<Date>,
     /// The company event linked to the transaction.
     #[serde_as(as = "Option<PickFirst<(_, DisplayFromStr)>>")]
     #[serde(default)]
@@ -5778,7 +5778,7 @@ pub struct TradesCreateTradeParameters {
     /// When transaction_type "CAPITAL_RETURN" or "CAPITAL_CALL" is chosen, this is the paid on date
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub paid_on: Option<NaiveDate>,
+    pub paid_on: Option<Date>,
     /// Comments against the trade.
     #[serde(default)]
     pub comments: Option<String>,
@@ -5826,7 +5826,7 @@ pub struct TradesCreateTradeSuccess {
     pub unique_identifier: String,
     /// The trade date (format YYYY-MM-DD).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// Number of shares sold/bought.
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -5849,7 +5849,7 @@ pub struct TradesCreateTradeSuccess {
     pub value: Number,
     /// For a CAPITAL_RETURN or other trade with a linked payout, this is the paid on date
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The company event linked to the transaction.
     #[serde_as(as = "Option<PickFirst<(_, DisplayFromStr)>>")]
     #[serde(default)]
@@ -6021,7 +6021,7 @@ pub struct TradesShowSuccess {
     pub unique_identifier: String,
     /// The trade date (format YYYY-MM-DD).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// Number of shares sold/bought.
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -6045,7 +6045,7 @@ pub struct TradesShowSuccess {
     pub value: Number,
     /// For a CAPITAL_RETURN or other trade with a linked payout, this is the paid on date
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The company event linked to the transaction.
     #[serde_as(as = "Option<PickFirst<(_, DisplayFromStr)>>")]
     #[serde(default)]
@@ -6183,7 +6183,7 @@ pub struct TradesUpdateTradeParameters {
     /// When transaction_type "CAPITAL_RETURN" or "CAPITAL_CALL" is chosen, this is the paid on date
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub paid_on: Option<NaiveDate>,
+    pub paid_on: Option<Date>,
     /// Comments against the trade.
     #[serde(default)]
     pub comments: Option<String>,
@@ -6231,7 +6231,7 @@ pub struct TradesUpdateTradeSuccess {
     pub unique_identifier: String,
     /// The trade date (format YYYY-MM-DD).
     #[serde_as(as = "DeserializeDate")]
-    pub transaction_date: NaiveDate,
+    pub transaction_date: Date,
     /// Number of shares sold/bought.
     #[serde_as(as = "DeserializeNumber")]
     pub quantity: Number,
@@ -6255,7 +6255,7 @@ pub struct TradesUpdateTradeSuccess {
     pub value: Number,
     /// For a CAPITAL_RETURN or other trade with a linked payout, this is the paid on date
     #[serde_as(as = "DeserializeDate")]
-    pub paid_on: NaiveDate,
+    pub paid_on: Date,
     /// The company event linked to the transaction.
     #[serde_as(as = "Option<PickFirst<(_, DisplayFromStr)>>")]
     #[serde(default)]
@@ -6734,11 +6734,11 @@ pub struct CouponRateListParameters {
     /// Retrieve coupon rates from this date in (YYYY-MM-DD)
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     /// Retrieve prices until this date in (YYYY-MM-DD)
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
     /// Pointer to the next page/set of items. This will be the page returned from the previous response.
     #[serde(default)]
     pub page: Option<String>,
@@ -6924,7 +6924,7 @@ pub struct CustomInvestmentPriceCreateParameters {
     pub last_traded_price: Number,
     /// The date of the instrument price in (YYYY-MM-DD) format.
     #[serde_as(as = "DeserializeDate")]
-    pub last_traded_on: NaiveDate,
+    pub last_traded_on: Date,
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub id: i64,
 }
@@ -6943,7 +6943,7 @@ pub struct CustomInvestmentPriceCreateSuccess {
     pub last_traded_price: Number,
     /// The date of the instrument price
     #[serde_as(as = "DeserializeDate")]
-    pub last_traded_on: NaiveDate,
+    pub last_traded_on: Date,
     /// The date and time of the instrument price
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -7089,7 +7089,7 @@ pub struct CustomInvestmentPriceUpdateParameters {
     /// The date of the instrument price in (YYYY-MM-DD) format.
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub last_traded_on: Option<NaiveDate>,
+    pub last_traded_on: Option<Date>,
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub id: i64,
 }
@@ -7108,7 +7108,7 @@ pub struct CustomInvestmentPriceUpdateSuccess {
     pub last_traded_price: Number,
     /// The date of the instrument price
     #[serde_as(as = "DeserializeDate")]
-    pub last_traded_on: NaiveDate,
+    pub last_traded_on: Date,
     /// The date and time of the instrument price
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -7202,11 +7202,11 @@ pub struct CustomInvestmentCreateParameters {
     /// Date of first interest payment. Only applicable to 'FIXED_INTEREST'. Required for a 'FIXED_INTEREST' instrument when `auto_calc_income` is set. Format is: (YYYY-MM-DD)
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub first_payment_date: Option<NaiveDate>,
+    pub first_payment_date: Option<Date>,
     /// If a maturity date is set, a sell trade will be recorded on the maturity date to reflect the repayment of the principal. Only applicable to 'FIXED_INTEREST'. Required if 'payment_frequency' = 'ON_MATURITY'. Format is: (YYYY-MM-DD)
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub maturity_date: Option<NaiveDate>,
+    pub maturity_date: Option<Date>,
     /// Autopopulate income payments and maturity trades based on selected dates. Only applicable to 'FIXED_INTEREST'<br>Default value: `false`
     #[serde(default)]
     pub auto_calc_income: Option<bool>,
@@ -7264,10 +7264,10 @@ pub struct CustomInvestmentCreateCustomInvestmentSuccess {
     pub payment_frequency: String,
     /// Date of first interest payment. Only applicable to 'FIXED_INTEREST'. This is in the timezone of the instrument. Format is: (YYYY-MM-DD)
     #[serde_as(as = "DeserializeDate")]
-    pub first_payment_date: NaiveDate,
+    pub first_payment_date: Date,
     /// If a maturity date is set a sell trade will be recorded on the maturity date to reflect the repayment of the principal. Only applicable to 'FIXED_INTEREST'. This is in the timezone of the instrument. Format is: (YYYY-MM-DD)
     #[serde_as(as = "DeserializeDate")]
-    pub maturity_date: NaiveDate,
+    pub maturity_date: Date,
     /// Autopopulate income payments based on selected dates. Only applicable to 'FIXED_INTEREST'.
     pub auto_calc_income: bool,
 }
@@ -7467,10 +7467,10 @@ pub struct CustomInvestmentListCustomInvestmentsSuccess {
     pub payment_frequency: String,
     /// Date of first interest payment. Only applicable to 'FIXED_INTEREST'. This is in the timezone of the instrument. Format is: (YYYY-MM-DD)
     #[serde_as(as = "DeserializeDate")]
-    pub first_payment_date: NaiveDate,
+    pub first_payment_date: Date,
     /// If a maturity date is set a sell trade will be recorded on the maturity date to reflect the repayment of the principal. Only applicable to 'FIXED_INTEREST'. This is in the timezone of the instrument. Format is: (YYYY-MM-DD)
     #[serde_as(as = "DeserializeDate")]
-    pub maturity_date: NaiveDate,
+    pub maturity_date: Date,
     /// Autopopulate income payments based on selected dates. Only applicable to 'FIXED_INTEREST'.
     pub auto_calc_income: bool,
 }
@@ -7607,10 +7607,10 @@ pub struct CustomInvestmentShowCustomInvestmentSuccess {
     pub payment_frequency: String,
     /// Date of first interest payment. Only applicable to 'FIXED_INTEREST'. This is in the timezone of the instrument. Format is: (YYYY-MM-DD)
     #[serde_as(as = "DeserializeDate")]
-    pub first_payment_date: NaiveDate,
+    pub first_payment_date: Date,
     /// If a maturity date is set a sell trade will be recorded on the maturity date to reflect the repayment of the principal. Only applicable to 'FIXED_INTEREST'. This is in the timezone of the instrument. Format is: (YYYY-MM-DD)
     #[serde_as(as = "DeserializeDate")]
-    pub maturity_date: NaiveDate,
+    pub maturity_date: Date,
     /// Autopopulate income payments based on selected dates. Only applicable to 'FIXED_INTEREST'.
     pub auto_calc_income: bool,
 }
@@ -7725,7 +7725,7 @@ pub struct HoldingListHoldingsInstrumentSuccess {
     pub currency_code: Currency,
     /// The date the instrument will be or has expired on
     #[serde_as(as = "DeserializeDate")]
-    pub expires_on: NaiveDate,
+    pub expires_on: Date,
     /// Whether or not this instrument is currently expired
     pub expired: bool,
     /// The unique Sharesight identifier for this instrument
@@ -7953,7 +7953,7 @@ pub struct HoldingShowHoldingSuccess {
     pub attachments: Vec<HoldingShowHoldingAttachmentsSuccess>,
     /// The date your holding was started on typically the date of the first trade
     #[serde_as(as = "DeserializeDate")]
-    pub inception_date: NaiveDate,
+    pub inception_date: Date,
 }
 
 #[serde_as]
@@ -7972,7 +7972,7 @@ pub struct HoldingShowHoldingInstrumentSuccess {
     pub currency_code: Currency,
     /// The date the instrument will be or has expired on
     #[serde_as(as = "DeserializeDate")]
-    pub expires_on: NaiveDate,
+    pub expires_on: Date,
     /// Whether or not this instrument is currently expired
     pub expired: bool,
     /// The unique Sharesight identifier for this instrument
@@ -8412,7 +8412,7 @@ pub struct HoldingPortfolioListHoldingsInstrumentSuccess {
     pub currency_code: Currency,
     /// The date the instrument will be or has expired on
     #[serde_as(as = "DeserializeDate")]
-    pub expires_on: NaiveDate,
+    pub expires_on: Date,
     /// Whether or not this instrument is currently expired
     pub expired: bool,
     /// The unique Sharesight identifier for this instrument
@@ -8614,7 +8614,7 @@ pub struct PortfolioPortfolioSuccess {
     pub currency_code: Currency,
     /// The date your portfolio was started on or the oldest portfolio if a consolidated view
     #[serde_as(as = "DeserializeDate")]
-    pub inception_date: NaiveDate,
+    pub inception_date: Date,
     /// The current user's access level to this portfolio, one of: OWNER, STAFF, ADMIN, EDIT, READ
     #[serde(default)]
     #[serde_as(deserialize_as = "DefaultOnNull")]
@@ -8956,11 +8956,11 @@ pub struct PerformanceShowParameters {
     /// Show report from this date on (YYYY-MM-DD). In timezone specified by portfolio_tz_name<br>Default value: `portfolio`
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     /// Show report until this date (YYYY-MM-DD). In timezone specified by portfolio_tz_name<br>Default value: `today`
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
     /// The Portfolio id
     #[serde_as(as = "PickFirst<(_, DisplayFromStr)>")]
     pub portfolio_id: i64,
@@ -9022,10 +9022,10 @@ pub struct PerformanceShowReportSuccess {
     pub currency: PerformanceShowReportCurrencySuccess,
     /// Start date (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub start_date: NaiveDate,
+    pub start_date: Date,
     /// End date (format `YYYY-MM-DD`)
     #[serde_as(as = "DeserializeDate")]
-    pub end_date: NaiveDate,
+    pub end_date: Date,
     /// Whether or not sales are included
     pub include_sales: bool,
     /// Capital Gain (rounded to 2 decimal places)
@@ -9162,7 +9162,7 @@ pub struct PerformanceShowReportHoldingsInstrumentSuccess {
     /// The date the instrument will be or has expired on
     #[serde_as(as = "Option<DeserializeDate>")]
     #[serde(default)]
-    pub expires_on: Option<NaiveDate>,
+    pub expires_on: Option<Date>,
     /// Whether or not this instrument is currently expired
     #[serde(default)]
     pub expired: Option<bool>,
@@ -9359,7 +9359,7 @@ pub struct PerformanceShowReportCombinedHoldingsInstrumentSuccess {
     pub currency_code: Currency,
     /// The date the instrument will be or has expired on
     #[serde_as(as = "DeserializeDate")]
-    pub expires_on: NaiveDate,
+    pub expires_on: Date,
     /// Whether or not this instrument is currently expired
     pub expired: bool,
     /// The unique Sharesight identifier for this instrument
