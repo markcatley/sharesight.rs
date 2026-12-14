@@ -1,5 +1,5 @@
-use chrono::NaiveDateTime;
 use clap::Parser;
+use jiff::civil::DateTime;
 use sharesight_examples::init_logger;
 use sharesight_reqwest::Client;
 use sharesight_types::{
@@ -81,7 +81,7 @@ async fn main() -> anyhow::Result<()> {
             pub id: i64,
             pub account_name: &'a str,
             pub portfolio_id: i64,
-            pub date_time: NaiveDateTime,
+            pub date_time: DateTime,
             pub currency: Currency,
             pub amount: Number,
             pub balance: Number,

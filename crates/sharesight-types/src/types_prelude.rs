@@ -3,7 +3,7 @@ use serde_with::{DeserializeAs, SerializeAs};
 
 pub use std::fmt;
 
-pub use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime};
+pub use jiff::{civil::Date, civil::DateTime, ZonedDateTime};
 pub use serde::de::{DeserializeOwned, Visitor};
 pub use serde::{Deserialize, Serialize};
 pub use serde_with::{serde_as, DefaultOnNull, DisplayFromStr, PickFirst};
@@ -70,14 +70,14 @@ impl<'a, T: ApiEndpoint<'a>> fmt::Display for ApiUrl<'a, T> {
 
 pub struct DeserializeDate;
 
-impl<'de> DeserializeAs<'de, NaiveDate> for DeserializeDate {
-    fn deserialize_as<D>(deserializer: D) -> Result<NaiveDate, D::Error>
+impl<'de> DeserializeAs<'de, Date> for DeserializeDate {
+    fn deserialize_as<D>(deserializer: D) -> Result<Date, D::Error>
     where
         D: serde::Deserializer<'de>,
     {
         let s = String::deserialize(deserializer).map_err(serde::de::Error::custom)?;
-        NaiveDate::parse_from_str(&s, "%Y-%m-%d")
-            .or_else(|_| NaiveDate::parse_from_str(&s, "%d %b %Y"))
+        Date::strptime("%Y-%m-%d", &s)
+            .or_else(|_| Date::strptime("%d %b %Y", &s))
             .map_err(serde::de::Error::custom)
     }
 }
@@ -93,14 +93,14 @@ impl<T: serde::Serialize> SerializeAs<T> for DeserializeDate {
 
 pub struct DeserializeDateTime;
 
-impl<'de> DeserializeAs<'de, NaiveDateTime> for DeserializeDateTime {
-    fn deserialize_as<D>(deserializer: D) -> Result<NaiveDateTime, D::Error>
+impl<'de> DeserializeAs<'de, DateTime> for DeserializeDateTime {
+    fn deserialize_as<D>(deserializer: D) -> Result<DateTime, D::Error>
     where
         D: serde::Deserializer<'de>,
     {
-        DateTime::<FixedOffset>::deserialize(deserializer).and_then(|datetime| {
-            if datetime.offset().local_minus_utc() == 0 {
-                Ok(datetime.naive_local())
+        ZonedDateTime::deserialize(deserializer).and_then(|datetime| {
+            if datetime.offset() == jiff::tz::offset(0) {
+                Ok(datetime.datetime())
             } else {
                 Err(serde::de::Error::custom(format!(
                     "Expected datetime to be UTC, was: {datetime}"

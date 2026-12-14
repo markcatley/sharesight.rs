@@ -1,4 +1,5 @@
 use clap::Parser;
+use jiff::civil::Date;
 use sharesight_examples::init_logger;
 use sharesight_reqwest::Client;
 use sharesight_types::{
@@ -46,7 +47,7 @@ async fn main() -> anyhow::Result<()> {
     pub struct TradesRecord {
         pub id: Option<i64>,
         pub unique_identifier: Option<String>,
-        pub transaction_date: chrono::NaiveDate,
+        pub transaction_date: Date,
         pub quantity: Number,
         pub price: Number,
         pub cost_base: Option<Number>,
@@ -54,7 +55,7 @@ async fn main() -> anyhow::Result<()> {
         pub brokerage: Number,
         pub brokerage_currency_code: Option<Currency>,
         pub value: Number,
-        pub paid_on: Option<chrono::NaiveDate>,
+        pub paid_on: Option<Date>,
         pub company_event_id: Option<i64>,
         pub comments: String,
         pub portfolio_id: i64,
